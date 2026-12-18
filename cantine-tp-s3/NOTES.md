@@ -10,7 +10,6 @@
 Adresse du dépôt public : https://github.com/Toavina-007/cantine-s3-Toavina-Jedidia.git
 
 ---
----
 
 ## Aide-mémoire
 
@@ -108,6 +107,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule sont stockés en binaire et beaucoup de décimales (0,1, 0,2) n'ont pas de valeur exacte : en PHP, `0.1 + 0.2 == 0.3` donne `false`, car le résultat vaut `0.30000000000000004`. Avec de l'argent, une telle erreur fausserait un montant ou une comparaison. En Ariary, on garde des entiers : le calcul est exact, et pour un pourcentage on utilise `intdiv`.
+2. Une ligne supprimée ne laisse aucune trace. Avec une suppression, on perdrait le montant d'origine de la réservation et la date d'annulation (donc aussi la somme remboursée, qu'on ne pourrait plus comparer au montant payé). On perdrait aussi la preuve que le client avait réservé, utile en cas de litige. En changeant seulement le statut, la ligne reste et R4 l'ignore grâce à `statut = 'confirmee'`.
+3. Avec la date du jour en paramètre, un test donne toujours le même résultat : tous les jeux d'essai utilisent le 2026-03-02, quel que soit le jour où on les passe. On peut aussi essayer d'autres jours (par exemple le 2026-03-06 pour N2-14, ou une réservation déjà commencée) sans attendre ni changer l'horloge de la machine. Lire l'horloge du serveur rendrait les résultats différents chaque jour.
