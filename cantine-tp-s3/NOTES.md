@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | | ETU004906 | Rasoamanana Toavinirina Harivel|
+| Étudiant B | | ETU005127 | Rakotomalala Jedidia |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Toavina-007/cantine-s3-Toavina-Jedidia.git
 
 ---
 
@@ -81,6 +81,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Nos décisions
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+
+- **T1 : route `POST /reserver`** (dans `public/index.php`). La route lit les champs du formulaire avec `Flight::request()->data->getData()`, enregistre la réservation avec une requête préparée (`statut = 'confirmee'`, `montant = 0`), puis réaffiche la page avec `Flight::render('accueil', [...])` et un message de succès. La date du jour vient du champ `date_jour` du formulaire (`date_reservation`) : aucune lecture de l'horloge du serveur.
+- Les règles R1 à R4 ne sont pas encore appliquées : elles seront ajoutées dans cette route par T2 et T3 (avant l'enregistrement, pour qu'un refus n'enregistre rien).
 
 ---
 
