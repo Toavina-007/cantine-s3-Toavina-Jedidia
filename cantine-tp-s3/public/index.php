@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Disponibilite;
+use App\Tarification;
 use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -44,9 +45,20 @@ Flight::route('POST /reserver', function () {
         ?? Disponibilite::controlerR4($pdo, $saisie['date_debut'], $saisie['date_fin'], (int) $saisie['couverts']);
 
     if ($erreur === null) {
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $saisie['menu']]);
+        $prixCouvert = (int) $stmt->fetchColumn();
+
+        $debut = Validation::lireDate($saisie['date_debut']);
+        $fin = Validation::lireDate($saisie['date_fin']);
+        $jours = (int) $debut->diff($fin)->days + 1;
+        $ecart = (int) Validation::lireDate($dateJour)->diff($debut)->format('%r%a');
+
+        $montant = Tarification::calculerMontant($prixCouvert, (int) $saisie['couverts'], $jours, $ecart);
+
         $stmt = $pdo->prepare(
             'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, \'confirmee\', :date_reservation)'
+             VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, \'confirmee\', :date_reservation)'
         );
         $stmt->execute([
             ':client' => trim($saisie['client']),
@@ -54,9 +66,10 @@ Flight::route('POST /reserver', function () {
             ':couverts' => (int) $saisie['couverts'],
             ':date_debut' => $saisie['date_debut'],
             ':date_fin' => $saisie['date_fin'],
+            ':montant' => $montant,
             ':date_reservation' => $dateJour,
         ]);
-        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée pour ' . trim($saisie['client']) . '.';
+        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée pour ' . trim($saisie['client']) . ' : montant ' . number_format($montant, 0, '', ' ') . ' Ar.';
         $type = 'succes';
         $saisieAffichee = [];
     } else {

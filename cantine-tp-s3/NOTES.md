@@ -82,12 +82,15 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
 
-- **T1 : route `POST /reserver`** (dans `public/index.php`). La route lit les champs du formulaire avec `Flight::request()->data->getData()`, enregistre la réservation avec une requête préparée (`statut = 'confirmee'`, `montant = 0`), puis réaffiche la page avec `Flight::render('accueil', [...])` et un message de succès. La date du jour vient du champ `date_jour` du formulaire (`date_reservation`) : aucune lecture de l'horloge du serveur.
+- **T1 : route `POST /reserver`** (dans `public/index.php`). La route lit les champs du formulaire avec `Flight::request()->data->getData()`, enregistre la réservation avec une requête préparée (`statut = 'confirmee'`, `montant = 0` à ce stade ; le montant calculé le remplace avec T5), puis réaffiche la page avec `Flight::render('accueil', [...])` et un message de succès. La date du jour vient du champ `date_jour` du formulaire (`date_reservation`) : aucune lecture de l'horloge du serveur.
 - **T2 : R1 et R2** dans un fichier à part, `src/Validation.php` (méthodes `controlerR1` et `controlerR2`), pour limiter les conflits avec T3. Chaque méthode renvoie `null` si tout est correct, sinon le message d'erreur qui commence par le numéro de la règle. La route les appelle dans l'ordre (`R1 ?? R2`), donc le premier refus s'affiche seul et rien n'est enregistré.
 - Pour les couverts, on accepte seulement des chiffres (`preg_match`), puis on vérifie 1 à 50 : `12,5`, `abc` et `0` sont refusés. Pour les dates, on lit la date avec `createFromFormat` puis on la reformate et on la compare au texte saisi, sinon `2026-02-30` serait transformé en 2 mars. La durée est `diff()->days + 1`, car le premier et le dernier jour comptent.
 - **T3 : R3 et R4** dans un fichier à part, `src/Disponibilite.php` (`controlerR3`, `controlerR4` et `couvertsReserves`). La route enchaîne maintenant `R1 ?? R2 ?? R3 ?? R4` : le premier refus s'affiche seul et rien n'est enregistré.
 - R3 : l'écart entre la date du jour (champ `date_jour`) et le premier jour est calculé avec `diff()->format('%r%a')` ; il doit valoir au moins 2.
 - R4 : on parcourt chaque jour de la période. Pour chaque jour, une requête préparée additionne les couverts des réservations dont `statut = 'confirmee'` et dont la période contient ce jour (`date_debut <= jour` et `date_fin >= jour`), puis on refuse si ce total plus les couverts demandés dépasse 120. Le filtre sur `statut` est ce qui fait que les réservations annulées ne comptent pas.
+- **T5 : R5, R6, R7** dans une fonction à part, `Tarification::calculerMontant` (`src/Tarification.php`). Elle reçoit le prix du couvert, les couverts par jour, le nombre de jours et l'écart, et ne touche ni à la base ni à la date : elle est donc facile à tester seule.
+- Ordre de calcul : base (repas × prix du couvert), majoration de 10 % si l'écart est de 2 à 4 jours, remise de 10 % si repas ≥ 100, puis arrondi. Les pourcentages sont calculés avec `intdiv($montant * 10, 100)`, sans nombre à virgule. L'arrondi à la centaine supérieure est `intdiv($montant + 99, 100) * 100` (4 950 donne 5 000, 5 000 reste 5 000, 5 001 donne 5 100).
+- La route `POST /reserver` cherche le prix du menu avec une requête préparée, calcule le nombre de jours (`diff()->days + 1`) et l'écart (`diff()->format('%r%a')`) à partir de la date du jour du formulaire, enregistre le montant à la place de 0 et l'affiche dans le message de succès.
 
 ---
 
@@ -95,11 +98,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. Les controles du navigateur ne protegent pas le serveur : on peut envoyer une requete sans passer par la page (avec `curl`, ou en modifiant le formulaire dans les outils du navigateur), et un champ « nombre » ou « date » dépend du navigateur utilisé. Le serveurs reçoit toujours du texte et doit tout revérifier. Ici les champs sont d'ailleurs en texte libre pour pouvoir essayer des valeurs fausses (« abc », « 12,5 », « 10/04/2026 »).
-
-2. La règle est appliquée dans `src/Disponibilite.php`, méthode `couvertsReserves`, par la condiotion `statut = 'confirmee'` de la requête. Si on l'oubliait, une réservation annulée continuerait à occuper ses places : Mme Hanta verrait des refus « plus de places » alors que la cuisine est libre. Je l'ai essayé en retirant la condition : le cas N1-22 (80 + 40 = 120) était refusé avec 130 couverts déjà réservés.
-
-3. Avec un ordre fixe, le résultat est toujours le même et le message est prévisible : on net montre qu'une erreur à la fois, la première. Exemple : un nom vide, 0 couvert et une date de fin avant la date de début violent R1 et R2 ; seul « R1 : le nom du client... » s'affichdsse. Autre exemple : du 2026-03--02 au 2026-03-01 viole R2 (fin avant début) et R3 (début le jour même) ; c'est R2 qui s'affiche
+1. Les contrôles du navigateur ne protègent pas le serveur : on peut envoyer une requête sans passer par la page (avec `curl`, ou en modifiant le formulaire dans les outils du navigateur), et un champ « nombre » ou « date » dépend du navigateur utilisé. Le serveur reçoit toujours du texte et doit tout revérifier. Ici les champs sont d'ailleurs en texte libre pour pouvoir essayer des valeurs fausses (« abc », « 12,5 », « 10/04/2026 »).
+2. La règle est appliquée dans `src/Disponibilite.php`, méthode `couvertsReserves`, par la condition `statut = 'confirmee'` de la requête. Si on l'oubliait, une réservation annulée continuerait à occuper ses places : Mme Hanta verrait des refus « plus de places » alors que la cuisine est libre. Je l'ai essayé en retirant la condition : le cas N1-22 (80 + 40 = 120) était refusé avec 130 couverts déjà réservés.
+3. Avec un ordre fixe, le résultat est toujours le même et le message est prévisible : on ne montre qu'une erreur à la fois, la première. Exemple : un nom vide, 0 couvert et une date de fin avant la date de début violent R1 et R2 ; seul « R1 : le nom du client... » s'affiche. Autre exemple : du 2026-03-02 au 2026-03-01 viole R2 (fin avant début) et R3 (début le jour même) ; c'est R2 qui s'affiche.
 
 ### Niveau 2
 
