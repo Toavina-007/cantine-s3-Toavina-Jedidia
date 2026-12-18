@@ -95,9 +95,11 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les controles du navigateur ne protegent pas le serveur : on peut envoyer une requete sans passer par la page (avec `curl`, ou en modifiant le formulaire dans les outils du navigateur), et un champ « nombre » ou « date » dépend du navigateur utilisé. Le serveurs reçoit toujours du texte et doit tout revérifier. Ici les champs sont d'ailleurs en texte libre pour pouvoir essayer des valeurs fausses (« abc », « 12,5 », « 10/04/2026 »).
+
+2. La règle est appliquée dans `src/Disponibilite.php`, méthode `couvertsReserves`, par la condiotion `statut = 'confirmee'` de la requête. Si on l'oubliait, une réservation annulée continuerait à occuper ses places : Mme Hanta verrait des refus « plus de places » alors que la cuisine est libre. Je l'ai essayé en retirant la condition : le cas N1-22 (80 + 40 = 120) était refusé avec 130 couverts déjà réservés.
+
+3. Avec un ordre fixe, le résultat est toujours le même et le message est prévisible : on net montre qu'une erreur à la fois, la première. Exemple : un nom vide, 0 couvert et une date de fin avant la date de début violent R1 et R2 ; seul « R1 : le nom du client... » s'affichdsse. Autre exemple : du 2026-03--02 au 2026-03-01 viole R2 (fin avant début) et R3 (début le jour même) ; c'est R2 qui s'affiche
 
 ### Niveau 2
 

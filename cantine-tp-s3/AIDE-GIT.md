@@ -177,3 +177,5 @@ Ouvrez le dépôt dans une **fenêtre de navigation privée** (sans être connec
 - les commits des deux étudiants apparaissent ;
 - les étiquettes `niveau-1` et `niveau-2` existent ;
 - le dossier `journal/` contient quatre fichiers : deux journaux par personne.
+
+
