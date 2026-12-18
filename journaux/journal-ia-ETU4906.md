@@ -1,6 +1,6 @@
 # Journal IA : ETU4906
 
-- **Nom et prénom** : Rasoamanana Toavinirina Harivel   
+- **Nom et prénom** : Rasoamanana Toavinirina Harivel
 - **Numéro d'étudiant** : ETU4906
 
 ## Usages de l'IA
@@ -9,6 +9,8 @@
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 14:08 | Claude | Comment lire les champs d'un formulaire POST avec Flight 3 et réafficher la page avec un message ? | **Gardée.** Même méthode que l'aide-mémoire de `NOTES.md` : `Flight::request()->data->getData()` puis `Flight::render('accueil', [...])`. J'ai repris les mêmes clés que la route `GET /`. | Essai dans le navigateur avec N1-09 : le message de succès s'affiche et la ligne apparaît dans la liste | c25eb568 |
 | 2 | 2026-12-18 14:15 | ChatGPT | Écris l'INSERT PDO pour enregistrer la réservation avec montant 0 et date de réservation | **Modifiée.** La réponse remplissait `date_reservation` avec `date('Y-m-d')`, ce que l'énoncé interdit. J'ai utilisé le champ `date_jour` du formulaire. Le `prepare` et `execute` avec des paramètres nommés sont restés. | N1-17 : la ligne enregistrée a `date_reservation = 2026-03-02` (et non la date de la machine), `montant = 0`, `statut = confirmee` | c25eb568 |
+| 3 | 2026-12-18 15:12 | ChatGPT | Comment vérifier en PHP qu'une chaîne est un entier de 1 à 50, en refusant « 12,5 » et « abc » ? | **Modifiée.** La réponse utilisait `is_numeric` puis `(int)`. Or `is_numeric` accepte `12.5` et `1e1`, et `(int)` les transformerait en entiers valides. J'ai remplacé par `preg_match('/^[0-9]{1,9}$/D', ...)` suivi de la comparaison 1 à 50. | N1-04, N1-05, N1-06, N1-07 : refusés avec R1 ; N1-09 (50 couverts) accepté | |
+| 4 | 2026-12-18 15:24 | Claude | Comment calculer en PHP si une période de dates dépasse 5 jours, premier et dernier jour compris ? | **Modifiée.** La réponse testait `diff()->days > 5`. Du 10 au 15 avril, `days` vaut 5 alors que la période compte 6 jours : elle aurait été acceptée. J'ai ajouté `+ 1`. | N1-13 : 6 jours refusé avec R2 ; N1-14 : 5 jours accepté |  |
 
 ## Bilan personnel
 
