@@ -4,8 +4,8 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU004906 | Rasoamanana Toavinirina Harivel|
-| Étudiant B | | ETU005127 | Rakotomalala Jedidia |
+| Étudiant A | Rasoamanana Toavinirina Harivel | ETU4906 | Toavina-007 |
+| Étudiant B | Rakotomalala Jedidia | ETU5127 | jedidiaRakotomalala02 |
 
 Adresse du dépôt public : https://github.com/Toavina-007/cantine-s3-Toavina-Jedidia.git
 
@@ -83,7 +83,11 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
 
 - **T1 : route `POST /reserver`** (dans `public/index.php`). La route lit les champs du formulaire avec `Flight::request()->data->getData()`, enregistre la réservation avec une requête préparée (`statut = 'confirmee'`, `montant = 0`), puis réaffiche la page avec `Flight::render('accueil', [...])` et un message de succès. La date du jour vient du champ `date_jour` du formulaire (`date_reservation`) : aucune lecture de l'horloge du serveur.
-- Les règles R1 à R4 ne sont pas encore appliquées : elles seront ajoutées dans cette route par T2 et T3 (avant l'enregistrement, pour qu'un refus n'enregistre rien).
+- **T2 : R1 et R2** dans un fichier à part, `src/Validation.php` (méthodes `controlerR1` et `controlerR2`), pour limiter les conflits avec T3. Chaque méthode renvoie `null` si tout est correct, sinon le message d'erreur qui commence par le numéro de la règle. La route les appelle dans l'ordre (`R1 ?? R2`), donc le premier refus s'affiche seul et rien n'est enregistré.
+- Pour les couverts, on accepte seulement des chiffres (`preg_match`), puis on vérifie 1 à 50 : `12,5`, `abc` et `0` sont refusés. Pour les dates, on lit la date avec `createFromFormat` puis on la reformate et on la compare au texte saisi, sinon `2026-02-30` serait transformé en 2 mars. La durée est `diff()->days + 1`, car le premier et le dernier jour comptent.
+- **T3 : R3 et R4** dans un fichier à part, `src/Disponibilite.php` (`controlerR3`, `controlerR4` et `couvertsReserves`). La route enchaîne maintenant `R1 ?? R2 ?? R3 ?? R4` : le premier refus s'affiche seul et rien n'est enregistré.
+- R3 : l'écart entre la date du jour (champ `date_jour`) et le premier jour est calculé avec `diff()->format('%r%a')` ; il doit valoir au moins 2.
+- R4 : on parcourt chaque jour de la période. Pour chaque jour, une requête préparée additionne les couverts des réservations dont `statut = 'confirmee'` et dont la période contient ce jour (`date_debut <= jour` et `date_fin >= jour`), puis on refuse si ce total plus les couverts demandés dépasse 120. Le filtre sur `statut` est ce qui fait que les réservations annulées ne comptent pas.
 
 ---
 

@@ -12,7 +12,8 @@
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-18 | Rectification du journal-ETU517.md et journal-ia-ETU5127 | b404818 | | |
+| 2026-12-18 15:55 | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php` | 7e51b3a | N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24 | Relu par A : il a testé N1-19 et N1-22 ; la dernière date de la période est bien comptée et les réservations annulées ne le sont pas |
 | | | | | |
 
 

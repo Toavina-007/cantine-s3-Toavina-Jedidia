@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Disponibilite;
 use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -38,7 +39,9 @@ Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
 
     $erreur = Validation::controlerR1($pdo, $saisie['client'], $saisie['menu'], $saisie['couverts'])
-        ?? Validation::controlerR2($saisie['date_debut'], $saisie['date_fin']);
+        ?? Validation::controlerR2($saisie['date_debut'], $saisie['date_fin'])
+        ?? Disponibilite::controlerR3($dateJour, $saisie['date_debut'])
+        ?? Disponibilite::controlerR4($pdo, $saisie['date_debut'], $saisie['date_fin'], (int) $saisie['couverts']);
 
     if ($erreur === null) {
         $stmt = $pdo->prepare(
