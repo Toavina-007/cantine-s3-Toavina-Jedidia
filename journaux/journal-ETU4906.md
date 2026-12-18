@@ -11,7 +11,7 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 14:20 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès | 4d2a7b1 | N1-09, N1-17 (la réservation acceptée apparaît dans la liste, avec montant 0 et statut confirmee) | Relu par B : la date du jour est bien lue dans le champ `date_jour`, aucune lecture de l'horloge du serveur |
-| 2026-12-18 15:30 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée), fichier `src/Validation.php` | c3f90a8 | N1-01 à N1-14 | Relu par B : il a testé N1-11 (`2026-02-30`) et N1-13 (6 jours), refusés avec R2 ; aucun message sans le numéro de la règle |
+| 2026-12-18 15:30 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée), fichier `src/Validation.php` | 042b60c5 | N1-01 à N1-14 | Relu par B : il a testé N1-11 (`2026-02-30`) et N1-13 (6 jours), refusés avec R2 ; aucun message sans le numéro de la règle |
 
 ## Difficultés rencontrées
 
