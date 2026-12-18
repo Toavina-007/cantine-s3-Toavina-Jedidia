@@ -14,6 +14,7 @@
 |---|---|---|---|---|
 | 2026-12-18 | Rectification du journal-ETU517.md et journal-ia-ETU5127 | b404818 | | |
 | 2026-12-18 15:55 | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php` | 93da907 | N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24 | Relu par A : il a testé N1-19 et N1-22 ; la dernière date de la période est bien comptée et les réservations annulées ne le sont pas |
+| 2026-12-18 16:25 | T4 : jeux d'essai de R1 et R2 sur le code de A, réponses aux questions de réflexion du niveau 1 | bef9224 | N1-01 à N1-14 : tout réussi | Relu par A, qui a refait N1-15 à N1-24 sur mon code (voir son journal). Nous avons vérifié ensemble qu'un refus n'ajoute aucune ligne dans la liste |
 | | | | | |
 
 
