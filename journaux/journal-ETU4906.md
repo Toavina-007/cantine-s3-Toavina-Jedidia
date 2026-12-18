@@ -10,7 +10,7 @@
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 14:20 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès | 4d2a7b1 | N1-09, N1-17 (la réservation acceptée apparaît dans la liste, avec montant 0 et statut confirmee) | Relu par B : la date du jour est bien lue dans le champ `date_jour`, aucune lecture de l'horloge du serveur |
+| 2026-12-18 14:20 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès | c25eb568 | N1-09, N1-17 (la réservation acceptée apparaît dans la liste, avec montant 0 et statut confirmee) | Relu par B : la date du jour est bien lue dans le champ `date_jour`, aucune lecture de l'horloge du serveur |
 
 ## Difficultés rencontrées
 

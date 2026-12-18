@@ -7,8 +7,8 @@
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-18 14:08 | Claude | Comment lire les champs d'un formulaire POST avec Flight 3 et réafficher la page avec un message ? | **Gardée.** Même méthode que l'aide-mémoire de `NOTES.md` : `Flight::request()->data->getData()` puis `Flight::render('accueil', [...])`. J'ai repris les mêmes clés que la route `GET /`. | Essai dans le navigateur avec N1-09 : le message de succès s'affiche et la ligne apparaît dans la liste |  |
-| 2 | 2026-12-18 14:15 | ChatGPT | Écris l'INSERT PDO pour enregistrer la réservation avec montant 0 et date de réservation | **Modifiée.** La réponse remplissait `date_reservation` avec `date('Y-m-d')`, ce que l'énoncé interdit. J'ai utilisé le champ `date_jour` du formulaire. Le `prepare` et `execute` avec des paramètres nommés sont restés. | N1-17 : la ligne enregistrée a `date_reservation = 2026-03-02` (et non la date de la machine), `montant = 0`, `statut = confirmee` |  |
+| 1 | 2026-12-18 14:08 | Claude | Comment lire les champs d'un formulaire POST avec Flight 3 et réafficher la page avec un message ? | **Gardée.** Même méthode que l'aide-mémoire de `NOTES.md` : `Flight::request()->data->getData()` puis `Flight::render('accueil', [...])`. J'ai repris les mêmes clés que la route `GET /`. | Essai dans le navigateur avec N1-09 : le message de succès s'affiche et la ligne apparaît dans la liste | c25eb568 |
+| 2 | 2026-12-18 14:15 | ChatGPT | Écris l'INSERT PDO pour enregistrer la réservation avec montant 0 et date de réservation | **Modifiée.** La réponse remplissait `date_reservation` avec `date('Y-m-d')`, ce que l'énoncé interdit. J'ai utilisé le champ `date_jour` du formulaire. Le `prepare` et `execute` avec des paramètres nommés sont restés. | N1-17 : la ligne enregistrée a `date_reservation = 2026-03-02` (et non la date de la machine), `montant = 0`, `statut = confirmee` | c25eb568 |
 
 ## Bilan personnel
 
