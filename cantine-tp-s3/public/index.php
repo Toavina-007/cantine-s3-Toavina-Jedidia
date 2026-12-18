@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use App\Annulation;
 use App\Database;
 use App\Disponibilite;
 use App\Tarification;
@@ -84,6 +85,24 @@ Flight::route('POST /reserver', function () {
         'message' => $message,
         'type' => $type,
         'saisie' => $saisieAffichee,
+        'dateJour' => $dateJour,
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '2026-03-02');
+
+    $pdo = Database::connexion();
+
+    $resultat = Annulation::annuler($pdo, $id, $dateJour);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $resultat['message'],
+        'type' => $resultat['type'],
+        'saisie' => [],
         'dateJour' => $dateJour,
     ]);
 });

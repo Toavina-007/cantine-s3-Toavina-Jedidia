@@ -10,6 +10,7 @@
 Adresse du dépôt public : https://github.com/Toavina-007/cantine-s3-Toavina-Jedidia.git
 
 ---
+---
 
 ## Aide-mémoire
 
@@ -91,6 +92,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 - **T5 : R5, R6, R7** dans une fonction à part, `Tarification::calculerMontant` (`src/Tarification.php`). Elle reçoit le prix du couvert, les couverts par jour, le nombre de jours et l'écart, et ne touche ni à la base ni à la date : elle est donc facile à tester seule.
 - Ordre de calcul : base (repas × prix du couvert), majoration de 10 % si l'écart est de 2 à 4 jours, remise de 10 % si repas ≥ 100, puis arrondi. Les pourcentages sont calculés avec `intdiv($montant * 10, 100)`, sans nombre à virgule. L'arrondi à la centaine supérieure est `intdiv($montant + 99, 100) * 100` (4 950 donne 5 000, 5 000 reste 5 000, 5 001 donne 5 100).
 - La route `POST /reserver` cherche le prix du menu avec une requête préparée, calcule le nombre de jours (`diff()->days + 1`) et l'écart (`diff()->format('%r%a')`) à partir de la date du jour du formulaire, enregistre le montant à la place de 0 et l'affiche dans le message de succès.
+- **T6 : route `POST /annuler/@id` et R8** : la route (dans `public/index.php`) lit la date du jour du formulaire et appelle `Annulation::annuler` (`src/Annulation.php`), qui renvoie le type et le message à afficher.
+- Les refus R8 sont vérifiés avant toute écriture : numéro inconnu, réservation déjà annulée, date du jour invalide, écart négatif (réservation déjà commencée). Un refus ne modifie rien.
+- Le pourcentage vient de l'écart : 7 jours ou plus donne 100 %, de 3 à 6 jours donne 50 %, sinon 0 %. Le remboursement est `intdiv($montant * $pourcentage, 100)`. L'annulation met `statut = 'annulee'`, `date_annulation` et `remboursement` avec un `UPDATE` préparé : la ligne et le montant d'origine restent. R4 ne compte plus la réservation annulée, donc ses places sont libérées (vérifié : 40 couverts le 2026-03-11 sont refusés avant l'annulation de la n° 1, acceptés après).
 
 ---
 
